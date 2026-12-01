@@ -1,0 +1,10 @@
+# copyrighted media: public repo mein mat daalo
+*.mp3
+*.mp4
+*.wav
+*.m4a
+
+# system files
+.DS_Store
+Thumbs.db
+node_modules/
