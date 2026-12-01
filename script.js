@@ -477,7 +477,7 @@ ctx.font = '14px "Segoe UI", Arial, sans-serif';
 ctx.textAlign = "right";
 ctx.textBaseline = "bottom";
 
-ctx.fillText("Rayan Siddiqui", W - 18, H - 14);
+ctx.fillText("© Rayan Siddiqui", W - 18, H - 14);
 
 ctx.restore();
   }
