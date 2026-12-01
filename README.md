@@ -2,6 +2,9 @@
 
 An animated heart made entirely of **"I love you" in 20+ languages**, drawn on an HTML5 canvas with plain JavaScript. No libraries, no build step.
 
+## ❤️ Preview
+
+![Love Heart Animation](assets/preview.gif)
 
 **Live demo:** https://rayansiddiquii.github.io/love-heart-animation/
 
