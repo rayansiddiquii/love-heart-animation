@@ -27,19 +27,19 @@
   const LYRIC_SIZE = 0.05;    // screen width ka hissa (bada = bade akshar)
   const LYRIC_MAX_PX = 50;    // lyrics size
 
-  // Lyrics ki position (0 se 1 tak: 0 = kinara, 0.5 = beech, 1 = doosra kinara)
+  // Lyrics ki position 
   const LYRIC_X = 0.05;        // left-right
   const LYRIC_Y = 0.92;        // upar-neeche (0.9 = neeche)
   const LYRIC_ALIGN = "left"; // "left", "center" ya "right"
   const LYRIC_MAX_WIDTH = 0.8;  // line kitni chaudi ho sakti hai (screen ka hissa)
 
-  // Lyrics animation: "word" (ek ek word), "letter" (ek ek akshar), "fade" (poori line fade-in)
+  // Lyrics animation: 
   const LYRIC_ANIM = "letter";
   const LYRIC_TYPE_SPEED = 0.82; // line ke time ka kitna hissa likhne mein lage (0.7 = 70%)
   const LYRIC_LAST_DURATION = 5; // aakhri line ke liye kitne second
 
   
-  // Udte hue chote hearts (balloons)
+  //  (balloons)
   const BALLOONS = true;          // false karo to band
   const BALLOON_COUNT = 40;       // ek waqt mein kitne hearts (bari screen par)
   const BALLOON_SIZE = [10, 30];  // chota aur bada size (px)
@@ -69,7 +69,7 @@
   const ctx = canvas.getContext("2d");
   const audio = document.getElementById("song");
   
-  // custom font (Google Fonts / @font-face) canvas mein use karne se pehle load karo
+  // custom font (Google Fonts / @font-face) 
   if (document.fonts && document.fonts.load) {
     document.fonts.load(`${LYRIC_WEIGHT} 40px ${LYRIC_FONT}`).catch(() => {});
   }
@@ -92,7 +92,7 @@
   };
   const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
 
-  // Wohi heart formula jo video ke code mein tha
+  // Wohi heart formula
   function heartXY(t) {
     return {
       x: 16 * Math.pow(Math.sin(t), 3),
@@ -100,7 +100,7 @@
     };
   }
 
-  // Ek horizontal line heart ko kahan kahan kaatti hai
+  // Ek horizontal line 
   function intervalsAt(poly, y) {
     const xs = [];
     const n = poly.length;
@@ -136,7 +136,7 @@
     return best;
   }
 
-  // Ek row mein words fit karo
+  // Ek row 
   function packRow(avail, rowH) {
     const items = [];
     let total = 0;
@@ -272,7 +272,7 @@
     ctx.save();
     ctx.font = `${LYRIC_WEIGHT} ${size}px ${LYRIC_FONT}`;
     ctx.textBaseline = "middle";
-    ctx.textAlign = "left"; // x hum khud nikalte hain taake likhte waqt text hile nahi
+    ctx.textAlign = "left"; 
     ctx.fillStyle = LYRIC_COLOR;
     ctx.globalAlpha = LYRIC_ALPHA * (LYRIC_ANIM === "fade" ? clamp01(elapsed / 0.8) : 1);
 
@@ -281,7 +281,7 @@
     const px = W * LYRIC_X, py = H * LYRIC_Y;
     const y0 = py - ((lines.length - 1) * lh) / 2;
 
-    // kitne words / akshar abhi dikhane hain
+    //  words 
     let left = Infinity;
     if (LYRIC_ANIM === "word" || LYRIC_ANIM === "letter") {
       const total = lines.reduce(
@@ -438,7 +438,7 @@
       ctx.translate(w.x, w.y);
 
       if (w.fill) {
-        // andar wale words: pop nahi, upar se neeche khulte hain
+        // andar wale words:
         const p = easeOutCubic(clamp01(age / OPEN_TIME));
         if (p < 1) {
           ctx.beginPath();
@@ -446,7 +446,7 @@
           ctx.clip();
         }
       } else {
-        // outline wale words: halka pop
+        // outline wale words: 
         const sc = 0.5 + 0.5 * easeOutBack(a);
         ctx.scale(sc, sc);
       }
@@ -460,12 +460,26 @@
       ctx.restore();
     }
 
-    // random words ko white chamkao
+    // random words whiting
     if (t > 1.5 && t - lastTwinkle > 0.12 && words.length) {
       lastTwinkle = t;
       const w = pick(words);
       if (t - w.delay > 1) w.glowAt = t;
     }
+
+    // ---------- Watermark ----------
+ctx.save();
+
+ctx.globalAlpha = 0.3; // opacity (kam = zyada halka)
+ctx.fillStyle = "#ffffff";
+ctx.font = '14px "Segoe UI", Arial, sans-serif';
+
+ctx.textAlign = "right";
+ctx.textBaseline = "bottom";
+
+ctx.fillText("Rayan Siddiqui", W - 18, H - 14);
+
+ctx.restore();
   }
 
     function restart() {
